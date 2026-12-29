@@ -1,0 +1,5 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{@apply bg-ink text-text font-sans antialiased}
+a:focus-visible,button:focus-visible{@apply outline outline-2 outline-offset-2 outline-teal}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
