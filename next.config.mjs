@@ -1,2 +1,3 @@
 /** GitHub Pages serves this repo under /portfolio */
-export default { output: "export", basePath: process.env.NODE_ENV === "production" ? "/portfolio" : "", images: { unoptimized: true } };
+const base = process.env.NODE_ENV === "production" ? "/portfolio" : "";
+export default { env: { NEXT_PUBLIC_BASE: base }, output: "export", basePath: process.env.NODE_ENV === "production" ? "/portfolio" : "", images: { unoptimized: true } };
