@@ -1,23 +1,16 @@
 "use client";
-import { useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useLang } from "@/components/Lang";
 import { links, projects } from "@/lib/data";
-const filters = [["all", "All", "הכול"], ["data", "Data and AI", "נתונים ו-AI"], ["systems", "Systems and DevOps", "מערכות ו-DevOps"]] as const;
+const art = { data: "M10 60V40M30 60V20M50 60V32M70 60V8", systems: "M10 15h25v20h30M10 50h35V35M65 35v20" };
 export default function Projects() {
-  const [f, setF] = useState<(typeof filters)[number][0]>("all");
-  const { he } = useLang();
-  const shown = projects.filter((p) => f === "all" || p.kind === f);
-  return (<MotionConfig reducedMotion="user">
-    <div className="mb-6 flex flex-wrap gap-2">{filters.map(([id, label, heb]) => (
-      <button key={id} onClick={() => setF(id)} aria-pressed={f === id} className="relative rounded-full border border-violet/40 px-4 py-2 text-sm">
-        {f === id && <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-violet/30" />}
-        <span className="relative">{he ? heb : label}</span></button>))}</div>
-    <motion.ul layout><AnimatePresence initial={false}>{shown.map((p) => (
-      <motion.li layout key={p.repo} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="border-t border-white/10">
-        <a href={`${links.github}/${p.repo}`} className="group block py-6">
-          <h3 className="text-xl font-semibold group-hover:text-teal">{p.name}</h3>
-          <p className="mt-2 max-w-2xl text-mute">{he ? p.he : p.text}</p>
-          <p className="mt-2 text-sm text-violet"><bdi>{p.tech}</bdi></p></a></motion.li>))}</AnimatePresence></motion.ul>
-  </MotionConfig>);
+  const { he, t } = useLang();
+  return (<ul className="grid gap-6 md:grid-cols-2">{projects.map((p, i) => (
+    <motion.li key={p.name} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 2) * 0.12 }} whileHover={{ y: -8 }} className="overflow-hidden rounded-2xl border border-white/10 bg-panel hover:border-teal/60">
+      <svg viewBox="0 0 80 70" aria-hidden="true" className="h-32 w-full bg-gradient-to-br from-violet/30 to-teal/20">
+        <motion.path d={art[p.kind]} fill="none" stroke="#46e0d2" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.2 }} /></svg>
+      <div className="p-6"><h3 className="text-xl font-semibold">{p.name}</h3>
+        <p className="mt-2 text-mute">{he ? p.he : p.text}</p><p className="mt-3 text-sm text-violet"><bdi>{p.tech}</bdi></p>
+        {p.repo && <a href={`${links.github}/${p.repo}`} className="mt-4 inline-block text-teal">{t("View code", "לקוד")}</a>}</div>
+    </motion.li>))}</ul>);
 }
