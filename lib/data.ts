@@ -1,4 +1,4 @@
-export const links = { email: "hosen69mansor@gmail.com", phone: "+972-50-365-0476", github: "https://github.com/hoseen25", linkedin: "https://linkedin.com/in/hoseen-mansour25" };
+export const links = { email: "hosen69mansor@gmail.com", github: "https://github.com/hoseen25", linkedin: "https://linkedin.com/in/hoseen-mansour25" };
 export const skills: Record<string, string> = {
   Languages: "Python (Pandas, NumPy), SQL, C, C++, Java, Bash",
   "Data and analytics": "Pandas, Matplotlib, SQL aggregation, ETL, trend and anomaly detection",

@@ -25,6 +25,6 @@ export default function Home({ hasCv, hasPhoto }: { hasCv: boolean; hasPhoto: bo
       <Section id="projects" title={t("Projects", "פרויקטים")}><Projects /></Section>
       <Section id="experience" title={t("Experience", "ניסיון")}><ol>{(he ? experienceHe : experience).map(([when, what, text]) => (
         <li key={what} className="grid gap-1 py-4 md:grid-cols-[14rem_1fr]"><span className="text-violet">{when}</span><div><h3 className="font-semibold">{what}</h3><p className="text-mute">{text}</p></div></li>))}</ol></Section>
-      <Section id="contact" title={t("Get in touch", "יצירת קשר")}><p><a className="text-teal" href={`mailto:${links.email}`}>{links.email}</a></p><p className="mt-2"><a dir="ltr" href={`tel:${links.phone}`}>{links.phone}</a></p><p className="mt-2 text-mute">{t('Arabic (native), Hebrew (fluent), English (fluent)', 'ערבית (שפת אם), עברית (שוטפת), אנגלית (שוטפת)')}</p></Section>
+      <Section id="contact" title={t("Get in touch", "יצירת קשר")}><p><a className="text-teal" href={`mailto:${links.email}`}>{links.email}</a></p><p className="mt-2 text-mute">{t('Arabic (native), Hebrew (fluent), English (fluent)', 'ערבית (שפת אם), עברית (שוטפת), אנגלית (שוטפת)')}</p></Section>
     </main></div>);
 }
